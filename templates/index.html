@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Policy Decoder - Local RAG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h1>Policy Decoder</h1>
+        <div class="folder-list" id="folder-list">
+            <!-- Folders will be loaded here -->
+        </div>
+        <button class="add-folder-btn" onclick="createNewFolder()">+ Create Knowledge Base</button>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h2 id="current-folder-title">Select a Knowledge Base</h2>
+            <div id="upload-section" style="display: none;">
+                <input type="file" id="file-upload" accept=".pdf" style="display: none;" onchange="handleFileUpload()">
+                <button class="btn btn-primary" onclick="document.getElementById('file-upload').click()">Upload Policy
+                    PDF</button>
+                <button class="btn btn-gold" id="audit-btn" onclick="runQuickAudit()">Quick Audit</button>
+            </div>
+        </div>
+
+        <div id="audit-result" class="audit-panel" style="display: none;">
+            <h3>🔍 Claim Rejection Risks Audit</h3>
+            <div id="audit-text"></div>
+        </div>
+
+        <div class="chat-container">
+            <div id="chat-history">
+                <div class="message message-bot">
+                    <span class="bot-tag">Claim & Policy Advocate</span>
+                    Hello! I am your Insurance Advocate. Please select a Knowledge Base and upload a policy PDF to
+                    begin. I can help translate legal jargon into plain English.
+                </div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="user-input"
+                    placeholder="Ask about waiting periods, exclusions, or a specific treatment..."
+                    onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button class="btn btn-primary" onclick="sendMessage()">Ask Advocate</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

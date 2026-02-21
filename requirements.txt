@@ -1,0 +1,5 @@
+flask
+chromadb
+pypdf
+requests
+flask-cors
